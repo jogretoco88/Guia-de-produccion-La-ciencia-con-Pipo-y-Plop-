@@ -1,0 +1,45 @@
+{
+ "personaje": "Plop",
+ "vector": {
+  "error_medio": 3.98,
+  "psnr_db": 27.92,
+  "ssim": 0.9392,
+  "iou_silueta": 0.9937,
+  "trazados": 20,
+  "nodos_bezier": 13508,
+  "imagenes_raster": 4,
+  "tamano_kb": 1201
+ },
+ "capas": {
+  "error_medio": 4.18,
+  "psnr_db": 27.19,
+  "ssim": 0.9325,
+  "iou_silueta": 0.9941,
+  "trazados": 294,
+  "nodos_bezier": 18426,
+  "imagenes_raster": 39,
+  "tamano_kb": 1441
+ },
+ "piezas": 43,
+ "dedos_mano": [
+  "dedo_1_D",
+  "dedo_2_D",
+  "dedo_3_D",
+  "dedo_1_I",
+  "dedo_2_I",
+  "dedo_3_I",
+  "pulgar_D",
+  "pulgar_I"
+ ],
+ "dedos_pie": [
+  "dedo_pie_1_D",
+  "dedo_pie_2_D",
+  "dedo_pie_3_D",
+  "dedo_pie_1_I",
+  "dedo_pie_2_I",
+  "dedo_pie_3_I"
+ ],
+ "articulaciones_peor_hueco_pct": 0.68,
+ "articulaciones_sin_hueco": 20,
+ "articulaciones_total": 22
+}

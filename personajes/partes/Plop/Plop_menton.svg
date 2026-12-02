@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="195" height="49" viewBox="1085 719 195 49">
+<title>Plop · menton</title>
+<desc>{"pieza": "menton", "personaje": "Plop", "padre": "cabeza", "pivote": [1175, 742], "origen_lienzo": [1085, 719], "zona_reconstruida_IA_px": 0}</desc>
+<defs><pattern id="rayado_ia" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#ff00b4" fill-opacity="0.18"/><line x1="0" y1="0" x2="0" y2="14" stroke="#ff00b4" stroke-width="5" stroke-opacity="0.55"/></pattern></defs>
+<g id="menton" inkscape:groupmode="layer" inkscape:label="menton" data-pivote="1175,742" data-padre="cabeza">
+<path id="menton__lineas" fill="#403514" d="M1256.0 734.9C1255.2 735.4 1250.0 736.3 1244.5 737.0C1239.0 737.6 1229.3 739.0 1223.0 740.0C1197.3 744.1 1194.5 744.3 1173.8 743.7C1152.2 743.1 1133.2 741.7 1113.1 739.4C1101.4 738.1 1099.0 738.2 1099.0 739.8C1099.0 742.5 1135.4 748.8 1167.1 751.5C1184.0 753.0 1186.9 753.0 1201.5 751.5C1229.2 748.7 1253.2 744.4 1260.8 740.7C1265.9 738.2 1266.4 735.5 1261.9 734.6C1258.0 733.9 1257.9 733.9 1256.0 734.9Z"/>
+</g>
+</svg>

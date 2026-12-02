@@ -1,0 +1,6 @@
+numpy
+opencv-python-headless
+scikit-image
+scipy
+Pillow
+# además: potrace y rsvg-convert (apt install potrace librsvg2-bin)

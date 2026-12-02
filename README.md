@@ -4,6 +4,8 @@ Guía interactiva para producir un año completo del canal: ciencia en plastilin
 
 La guía es un solo archivo: [`index.html`](index.html). Ábrelo en el navegador o publícalo con GitHub Pages (instrucciones abajo).
 
+Los personajes en vector 2D, separados por capas anatómicas y listos para animar, están en [`personajes/`](personajes/README.md).
+
 ## Qué incluye
 
 - **52 episodios completos de 5:00**, uno por semana, en cuatro temporadas de 13. Todos están desarrollados toma por toma, con el mismo nivel de detalle: guion, prompts, láminas, efectos, ficha científica, título, miniatura y reto.

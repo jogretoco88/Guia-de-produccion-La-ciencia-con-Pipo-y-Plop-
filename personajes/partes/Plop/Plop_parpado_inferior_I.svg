@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="175" height="107" viewBox="1265 530 175 107">
+<title>Plop · parpado_inferior_I</title>
+<desc>{"pieza": "parpado_inferior_I", "personaje": "Plop", "padre": "cabeza", "pivote": [1372, 600], "origen_lienzo": [1265, 530], "zona_reconstruida_IA_px": 0}</desc>
+<defs><pattern id="rayado_ia" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#ff00b4" fill-opacity="0.18"/><line x1="0" y1="0" x2="0" y2="14" stroke="#ff00b4" stroke-width="5" stroke-opacity="0.55"/></pattern></defs>
+<g id="parpado_inferior_I" inkscape:groupmode="layer" inkscape:label="parpado_inferior_I" data-pivote="1372,600" data-padre="cabeza">
+<path id="parpado_inferior_I__lineas" fill="#403514" d="M1278.8 541.5C1277.9 542.4 1281.7 552.9 1284.4 557.0C1285.7 558.9 1288.0 562.7 1289.5 565.5C1302.0 588.0 1321.4 603.0 1352.5 614.4C1366.0 619.3 1375.5 621.2 1388.0 621.4C1403.1 621.6 1423.0 616.5 1423.0 612.5C1423.0 610.6 1420.6 610.6 1413.9 612.7C1402.2 616.3 1372.9 614.3 1359.5 609.1C1358.4 608.6 1354.8 607.2 1351.5 606.0C1332.0 598.5 1311.1 585.0 1303.0 574.5C1290.8 558.7 1284.9 549.1 1283.8 543.5C1283.5 541.6 1280.1 540.3 1278.8 541.5ZM1403.0 590.6C1400.0 591.4 1392.7 592.1 1386.8 592.2C1374.8 592.3 1371.0 593.4 1378.5 594.6C1388.5 596.1 1418.0 592.6 1418.0 589.9C1418.0 588.6 1409.4 589.0 1403.0 590.6Z"/>
+</g>
+</svg>

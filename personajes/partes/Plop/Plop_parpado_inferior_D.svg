@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="38" height="30" viewBox="978 578 38 30">
+<title>Plop · parpado_inferior_D</title>
+<desc>{"pieza": "parpado_inferior_D", "personaje": "Plop", "padre": "cabeza", "pivote": [965, 600], "origen_lienzo": [978, 578], "zona_reconstruida_IA_px": 0}</desc>
+<defs><pattern id="rayado_ia" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#ff00b4" fill-opacity="0.18"/><line x1="0" y1="0" x2="0" y2="14" stroke="#ff00b4" stroke-width="5" stroke-opacity="0.55"/></pattern></defs>
+<g id="parpado_inferior_D" inkscape:groupmode="layer" inkscape:label="parpado_inferior_D" data-pivote="965,600" data-padre="cabeza">
+</g>
+</svg>

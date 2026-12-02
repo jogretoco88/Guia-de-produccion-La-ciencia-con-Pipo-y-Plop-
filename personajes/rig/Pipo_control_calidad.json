@@ -1,0 +1,45 @@
+{
+ "personaje": "Pipo",
+ "vector": {
+  "error_medio": 4.17,
+  "psnr_db": 27.32,
+  "ssim": 0.9273,
+  "iou_silueta": 0.9946,
+  "trazados": 24,
+  "nodos_bezier": 11886,
+  "imagenes_raster": 5,
+  "tamano_kb": 996
+ },
+ "capas": {
+  "error_medio": 4.18,
+  "psnr_db": 27.31,
+  "ssim": 0.9271,
+  "iou_silueta": 0.9948,
+  "trazados": 299,
+  "nodos_bezier": 16408,
+  "imagenes_raster": 39,
+  "tamano_kb": 1216
+ },
+ "piezas": 43,
+ "dedos_mano": [
+  "dedo_1_D",
+  "dedo_2_D",
+  "dedo_3_D",
+  "dedo_1_I",
+  "dedo_2_I",
+  "dedo_3_I",
+  "pulgar_D",
+  "pulgar_I"
+ ],
+ "dedos_pie": [
+  "dedo_pie_1_D",
+  "dedo_pie_2_D",
+  "dedo_pie_3_D",
+  "dedo_pie_1_I",
+  "dedo_pie_2_I",
+  "dedo_pie_3_I"
+ ],
+ "articulaciones_peor_hueco_pct": 0.41,
+ "articulaciones_sin_hueco": 22,
+ "articulaciones_total": 22
+}
