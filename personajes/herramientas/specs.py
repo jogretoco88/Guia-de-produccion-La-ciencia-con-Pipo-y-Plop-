@@ -1,28 +1,34 @@
 """Especificacion de piezas, semillas, cortes y reconstrucciones.
 Lado _D = derecha del personaje (izquierda de la imagen); _I = izquierda del personaje."""
+
 import os
 ORIG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "originales")
-
 
 def seg(*pts):
     return list(pts)
 
-def arm(side, sh, el, wr, up_seed, fore_seed, palm_seeds, fingers, thumb, knuckle, thumb_bar, rsh=80, hl=170):
-    """fingers: lista [(nombre, eje_seed, pivot, r)] ; thumb: (eje_seed, pivot, r)."""
+def arm(side, sh, el, wr, up_seed, fore_seed, palm_seeds, fingers, thumb, knuckle, thumb_bar, rsh=80, hl=170, piv=None, cut=None):
+    """fingers: lista [(nombre, eje_seed, pivot, r)] ; thumb: (eje_seed, pivot, r).
+    piv: pivote del hombro (y centro de la tapa reconstruida) si no coincide con sh."""
     P = []
-    P.append(dict(n=f'brazo_superior_{side}', mat='piel', parent='torso', pivot=sh, seeds=[up_seed]))
+    pv = piv or sh
+    P.append(dict(n=f'brazo_superior_{side}', mat='piel', parent='torso', pivot=pv, seeds=[up_seed]))
     P.append(dict(n=f'antebrazo_{side}', mat='piel', parent=f'brazo_superior_{side}', pivot=el, seeds=[fore_seed]))
     P.append(dict(n=f'mano_{side}', mat='piel', parent=f'antebrazo_{side}', pivot=wr, seeds=palm_seeds))
     P.append(dict(n=f'pulgar_{side}', mat='piel', parent=f'mano_{side}', pivot=thumb[1], seeds=[thumb[0]]))
-    for nm, sd, pv, r in fingers:
-        P.append(dict(n=f'{nm}_{side}', mat='piel', parent=f'mano_{side}', pivot=pv, seeds=[sd]))
+    for nm, sd, fp, r in fingers:
+        P.append(dict(n=f'{nm}_{side}', mat='piel', parent=f'mano_{side}', pivot=fp, seeds=[sd]))
     for q in P: q['grp'] = f'brazo_{side}'
     J = [dict(a=f'brazo_superior_{side}', b=f'antebrazo_{side}', p=el, axis=(wr[0] - sh[0], wr[1] - sh[1]), hl=hl),
          dict(a=f'antebrazo_{side}', b=f'mano_{side}', p=wr, axis=(wr[0] - el[0], wr[1] - el[1]), hl=hl * 0.8),
          dict(a=f'mano_{side}', b=f'pulgar_{side}', p=thumb[1], r=thumb[2])]
-    for nm, sd, pv, r in fingers:
-        J.append(dict(a=f'mano_{side}', b=f'{nm}_{side}', p=pv, r=r))
-    R = [(f'brazo_superior_{side}', ('disk', sh[0], sh[1], rsh))]  # hombro reconstruido bajo el torso
+    for nm, sd, fp, r in fingers:
+        J.append(dict(a=f'mano_{side}', b=f'{nm}_{side}', p=fp, r=r))
+    R = [(f'brazo_superior_{side}', ('disk', pv[0], pv[1], rsh))]  # hombro reconstruido bajo el torso
+    if cut:  # sin tapa por encima de la esquina del hombro (no asoma junto al cuello al girar)
+        q = rsh + 6
+        R = [(f'brazo_superior_{side}', ('and', ('disk', pv[0], pv[1], rsh),
+                                          ('poly', [(pv[0] - q, pv[1] - cut), (pv[0] + q, pv[1] - cut), (pv[0] + q, pv[1] + q), (pv[0] - q, pv[1] + q)])))]
     return P, J, [knuckle, thumb_bar], R
 
 def leg(side, hip, knee, ankle, thigh_seed, shin_seed, foot_seeds, toes, toe_bars, rhip=110):
@@ -53,7 +59,7 @@ def plop():
                                            ('dedo_2', seg((624, 1388), (625, 1452)), (624, 1370), 19),
                                            ('dedo_3', seg((585, 1385), (588, 1440)), (585, 1368), 18)],
                                   thumb=(seg((738, 1362), (736, 1386)), (735, 1346), 26),
-                                  knuckle=[(545, 1366), (705, 1362)], tbar=[(703, 1362), (778, 1326)])),
+                                  knuckle=[(545, 1366), (705, 1362)], tbar=[(703, 1362), (778, 1326)], piv=(812, 890))),
                        ('I', dict(sh=(1545, 905), el=(1652, 1090), wr=(1660, 1298),
                                   up=seg((1545, 905), (1640, 1060)), fo=seg((1652, 1125), (1660, 1265)),
                                   palm=[seg((1625, 1320), (1700, 1320)), seg((1650, 1345), (1730, 1345))],
@@ -61,9 +67,9 @@ def plop():
                                            ('dedo_2', seg((1720, 1392), (1720, 1452)), (1720, 1372), 19),
                                            ('dedo_3', seg((1757, 1385), (1755, 1428)), (1756, 1370), 15)],
                                   thumb=(seg((1590, 1362), (1590, 1388)), (1592, 1346), 26),
-                                  knuckle=[(1622, 1366), (1795, 1368)], tbar=[(1624, 1364), (1546, 1326)]))]:
+                                  knuckle=[(1622, 1366), (1795, 1368)], tbar=[(1624, 1364), (1546, 1326)], piv=(1540, 890)))]:
         d = data
-        P, J, B, R = arm(side, d['sh'], d['el'], d['wr'], d['up'], d['fo'], d['palm'], d['fingers'], d['thumb'], d['knuckle'], d['tbar'])
+        P, J, B, R = arm(side, d['sh'], d['el'], d['wr'], d['up'], d['fo'], d['palm'], d['fingers'], d['thumb'], d['knuckle'], d['tbar'], rsh=40, piv=d['piv'], cut=24)
         parts += P; joints += J; gbars += B; recon += R
     for side, d in [('D', dict(hip=(985, 1468), knee=(985, 1540), ank=(985, 1608),
                                th=seg((985, 1480), (985, 1520)), sh=seg((985, 1556), (985, 1592)),
@@ -81,6 +87,13 @@ def plop():
                                bars=[[(1282, 1682), (1266, 1726)]]))]:
         P, J, B, R = leg(side, d['hip'], d['knee'], d['ank'], d['th'], d['sh'], d['ft'], d['toes'], d['bars'])
         parts += P; joints += J; gbars += B; recon += R
+    # pliegue de la axila (trazo discontinuo en el dibujo): frontera entre brazo y torso
+    axD = [(845, 842), (833, 858), (825, 868), (819, 880), (816, 900), (810, 925), (803, 945), (798, 965), (797, 990), (801, 1020), (807, 1042)]
+    axI = [(1510, 836), (1521, 851), (1529, 862), (1536, 880), (1545, 900), (1550, 925), (1554, 950), (1555, 975), (1553, 1000), (1549, 1020), (1544, 1040)]
+    bars += [axD, axI]
+    # costuras: el torso queda a un lado del pliegue y el brazo al otro, con el trazo completo en ambas piezas
+    seams = [dict(line=axD, a='torso', b='brazo_superior_D', side_a=1, b_from=2),
+             dict(line=axI, a='torso', b='brazo_superior_I', side_a=-1, b_from=2)]
     parts += [dict(n='torso', mat='piel', parent=None, pivot=(1170, 1440),
                    seeds=[seg((860, 960), (900, 1000)), seg((1460, 960), (1480, 1000)), seg((1100, 1030), (1240, 1030)),
                           seg((850, 1150), (1490, 1150)), seg((850, 1380), (1490, 1380)), seg((1000, 1460), (1340, 1460)),
@@ -115,7 +128,7 @@ def plop():
         zorder += [f'muslo_{s}', f'pierna_{s}', f'pie_{s}', f'dedo_pie_1_{s}', f'dedo_pie_2_{s}', f'dedo_pie_3_{s}']
     zorder += ['torso', 'cabeza', 'ojo_D', 'pupila_D', 'ojo_I', 'pupila_I', 'parpado_superior_D', 'parpado_superior_I',
                'parpado_inferior_D', 'parpado_inferior_I', 'boca', 'menton', 'pajarita_lazo_D', 'pajarita_lazo_I', 'pajarita_nudo']
-    return dict(name='Plop', src=os.path.join(ORIG, 'Plop_original.jpg'), parts=parts, joints=joints, bars=bars, gbars=gbars, recon=recon, zorder=zorder)
+    return dict(name='Plop', src=os.path.join(ORIG, 'Plop_original.jpg'), parts=parts, joints=joints, bars=bars, gbars=gbars, recon=recon, zorder=zorder, seams=seams)
 
 # ============================================================== PIPO
 def pipo():
@@ -162,13 +175,13 @@ def pipo():
     parts += [dict(n='torso', mat='piel', parent=None, pivot=(1050, 1470),
                    seeds=[seg((800, 1350), (1300, 1350)), seg((900, 1440), (1200, 1440)), seg((720, 1290), (740, 1290)), seg((1370, 1290), (1390, 1290)), seg((1005, 925), (1075, 925))])]
     recon += [('torso', ('region', 'chaleco')), ('torso', ('region', 'boton_1')), ('torso', ('region', 'boton_2')),
-              ('torso', ('poly', [(700, 1000), (700, 880), (860, 830), (1240, 830), (1400, 880), (1400, 1000)]))]
+              ('torso', ('poly', [(700, 1000), (700, 900), (760, 850), (860, 805), (1050, 790), (1240, 805), (1340, 850), (1400, 900), (1400, 1000)]))]
     parts += [dict(n='chaleco', mat='chaleco', parent='torso', pivot=(1045, 885),
                    seeds=[seg((760, 950), (760, 1220)), seg((900, 1000), (900, 1250)), seg((1300, 950), (1300, 1250)), seg((1180, 1000), (1180, 1250)), seg((1060, 1260), (1300, 1270)), seg((1088, 1111), (1120, 1111))]),
               dict(n='boton_1', mat='boton', parent='chaleco', pivot=(1100, 1036), seeds=[seg((1090, 1036), (1110, 1036))]),
               dict(n='boton_2', mat='boton', parent='chaleco', pivot=(1104, 1186), seeds=[seg((1094, 1186), (1114, 1186))])]
     recon += [('chaleco', ('region', 'boton_1')), ('chaleco', ('region', 'boton_2')),
-              ('chaleco', ('and', ('poly', [(690, 960), (700, 880), (860, 820), (1240, 820), (1400, 880), (1415, 960)]), ('region', 'cabeza')))]
+              ('chaleco', ('and', ('disk', 744, 880, 16), ('region', 'cabeza'))), ('chaleco', ('and', ('disk', 1343, 880, 16), ('region', 'cabeza')))]
     parts += [dict(n='cabeza', mat='piel', parent='torso', pivot=(1050, 880),
                    seeds=[seg((1050, 400), (1050, 470)), seg((560, 700), (900, 720)), seg((1200, 720), (1540, 700)), seg((1050, 600), (1050, 660)),
                           seg((900, 830), (1200, 830)), seg((540, 520), (560, 600)), seg((1540, 520), (1560, 600)), seg((800, 400), (1300, 400))])]
@@ -178,8 +191,8 @@ def pipo():
               dict(n='ojo_I', mat='esclera', parent='cabeza', pivot=(1378, 565), eye=True,
                    seeds=[seg((1376, 556), (1378, 572)), seg((1290, 585), (1294, 585)), seg((1452, 560), (1456, 560))]),
               dict(n='pupila_I', mat='pupila', parent='ojo_I', pivot=(1378, 565), pupil_of='ojo_I'),
-              dict(n='parpado_superior_D', mat='piel', parent='cabeza', pivot=(730, 490), zone=[(598, 520), (598, 460), (630, 412), (730, 382), (830, 405), (866, 460), (864, 520)], lid_of='ojo_D'),
-              dict(n='parpado_superior_I', mat='piel', parent='cabeza', pivot=(1375, 490), zone=[(1238, 520), (1240, 460), (1272, 412), (1372, 382), (1472, 405), (1508, 460), (1508, 520)], lid_of='ojo_I'),
+              dict(n='parpado_superior_D', mat='piel', parent='cabeza', pivot=(730, 490), zone=[(614, 525), (622, 480), (660, 442), (720, 420), (790, 428), (840, 462), (866, 500), (866, 525)], lid_of='ojo_D'),
+              dict(n='parpado_superior_I', mat='piel', parent='cabeza', pivot=(1375, 490), zone=[(1240, 525), (1252, 480), (1300, 440), (1370, 422), (1440, 435), (1476, 458), (1490, 490), (1490, 525)], lid_of='ojo_I'),
               dict(n='parpado_inferior_D', mat='lineas', parent='cabeza', pivot=(730, 660), zone=[(592, 600), (872, 590), (872, 698), (592, 698)], lines=True),
               dict(n='parpado_inferior_I', mat='lineas', parent='cabeza', pivot=(1378, 660), zone=[(1232, 600), (1518, 600), (1518, 698), (1232, 698)], lines=True),
               dict(n='boca', mat='lineas', parent='cabeza', pivot=(1050, 750), zone=[(570, 688), (800, 715), (1050, 735), (1300, 715), (1530, 686), (1530, 748), (1300, 772), (1050, 790), (800, 772), (570, 748)], lines=True),

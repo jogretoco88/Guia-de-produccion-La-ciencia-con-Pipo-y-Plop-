@@ -122,13 +122,13 @@
     511,
     932,
     762,
-    1248
+    1251
    ],
    "archivo_svg": "partes/Pipo/Pipo_brazo_superior_D.svg",
    "archivo_png": "partes/Pipo/Pipo_brazo_superior_D.png",
-   "area_px": 39021,
-   "zona_reconstruida_IA_px": 15088,
-   "zona_reconstruida_IA_pct": 38.7,
+   "area_px": 39577,
+   "zona_reconstruida_IA_px": 15644,
+   "zona_reconstruida_IA_pct": 39.5,
    "que_se_reconstruyo": "hombro prolongado bajo el torso y tapa redonda del codo bajo el antebrazo",
    "capas": [
     "relleno",
@@ -145,20 +145,20 @@
    "nombre": "antebrazo_D",
    "padre": "brazo_superior_D",
    "pivote": [
-    588,
-    1170
+    595,
+    1172
    ],
    "bbox": [
-    452,
+    451,
     1112,
     668,
     1440
    ],
    "archivo_svg": "partes/Pipo/Pipo_antebrazo_D.svg",
    "archivo_png": "partes/Pipo/Pipo_antebrazo_D.png",
-   "area_px": 47847,
-   "zona_reconstruida_IA_px": 8182,
-   "zona_reconstruida_IA_pct": 17.1,
+   "area_px": 50360,
+   "zona_reconstruida_IA_px": 10695,
+   "zona_reconstruida_IA_pct": 21.2,
    "que_se_reconstruyo": "tapa redonda de la muñeca bajo la mano",
    "capas": [
     "relleno",
@@ -175,8 +175,8 @@
    "nombre": "mano_D",
    "padre": "antebrazo_D",
    "pivote": [
-    552,
-    1368
+    549,
+    1367
    ],
    "bbox": [
     448,
@@ -322,13 +322,13 @@
     1334,
     933,
     1578,
-    1240
+    1253
    ],
    "archivo_svg": "partes/Pipo/Pipo_brazo_superior_I.svg",
    "archivo_png": "partes/Pipo/Pipo_brazo_superior_I.png",
-   "area_px": 36689,
-   "zona_reconstruida_IA_px": 12536,
-   "zona_reconstruida_IA_pct": 34.2,
+   "area_px": 38810,
+   "zona_reconstruida_IA_px": 14657,
+   "zona_reconstruida_IA_pct": 37.8,
    "que_se_reconstruyo": "hombro prolongado bajo el torso y tapa redonda del codo bajo el antebrazo",
    "capas": [
     "relleno",
@@ -345,20 +345,20 @@
    "nombre": "antebrazo_I",
    "padre": "brazo_superior_I",
    "pivote": [
-    1508,
-    1170
+    1495,
+    1175
    ],
    "bbox": [
     1424,
     1117,
-    1637,
+    1639,
     1446
    ],
    "archivo_svg": "partes/Pipo/Pipo_antebrazo_I.svg",
    "archivo_png": "partes/Pipo/Pipo_antebrazo_I.png",
-   "area_px": 48211,
-   "zona_reconstruida_IA_px": 9637,
-   "zona_reconstruida_IA_pct": 20.0,
+   "area_px": 49877,
+   "zona_reconstruida_IA_px": 11303,
+   "zona_reconstruida_IA_pct": 22.7,
    "que_se_reconstruyo": "tapa redonda de la muñeca bajo la mano",
    "capas": [
     "relleno",
@@ -375,8 +375,8 @@
    "nombre": "mano_I",
    "padre": "antebrazo_I",
    "pivote": [
-    1545,
-    1368
+    1540,
+    1369
    ],
    "bbox": [
     1440,
@@ -530,9 +530,9 @@
    ],
    "archivo_svg": "partes/Pipo/Pipo_muslo_D.svg",
    "archivo_png": "partes/Pipo/Pipo_muslo_D.png",
-   "area_px": 51648,
-   "zona_reconstruida_IA_px": 32348,
-   "zona_reconstruida_IA_pct": 62.6,
+   "area_px": 51984,
+   "zona_reconstruida_IA_px": 32684,
+   "zona_reconstruida_IA_pct": 62.9,
    "que_se_reconstruyo": "cadera prolongada bajo el torso y tapa redonda de la rodilla",
    "capas": [
     "relleno",
@@ -549,20 +549,20 @@
    "nombre": "pierna_D",
    "padre": "muslo_D",
    "pivote": [
-    890,
+    896,
     1552
    ],
    "bbox": [
-    787,
+    774,
     1470,
-    1009,
+    1011,
     1725
    ],
    "archivo_svg": "partes/Pipo/Pipo_pierna_D.svg",
    "archivo_png": "partes/Pipo/Pipo_pierna_D.png",
-   "area_px": 41230,
-   "zona_reconstruida_IA_px": 14685,
-   "zona_reconstruida_IA_pct": 35.6,
+   "area_px": 45341,
+   "zona_reconstruida_IA_px": 18796,
+   "zona_reconstruida_IA_pct": 41.5,
    "que_se_reconstruyo": "tapa redonda del tobillo bajo el pie",
    "capas": [
     "relleno",
@@ -579,7 +579,7 @@
    "nombre": "pie_D",
    "padre": "pierna_D",
    "pivote": [
-    890,
+    892,
     1628
    ],
    "bbox": [
@@ -706,9 +706,9 @@
    ],
    "archivo_svg": "partes/Pipo/Pipo_muslo_I.svg",
    "archivo_png": "partes/Pipo/Pipo_muslo_I.png",
-   "area_px": 51298,
-   "zona_reconstruida_IA_px": 31882,
-   "zona_reconstruida_IA_pct": 62.2,
+   "area_px": 51793,
+   "zona_reconstruida_IA_px": 32377,
+   "zona_reconstruida_IA_pct": 62.5,
    "que_se_reconstruyo": "cadera prolongada bajo el torso y tapa redonda de la rodilla",
    "capas": [
     "relleno",
@@ -725,20 +725,20 @@
    "nombre": "pierna_I",
    "padre": "muslo_I",
    "pivote": [
-    1212,
+    1205,
     1552
    ],
    "bbox": [
-    1094,
+    1091,
     1471,
-    1316,
+    1328,
     1725
    ],
    "archivo_svg": "partes/Pipo/Pipo_pierna_I.svg",
    "archivo_png": "partes/Pipo/Pipo_pierna_I.png",
-   "area_px": 40962,
-   "zona_reconstruida_IA_px": 14673,
-   "zona_reconstruida_IA_pct": 35.8,
+   "area_px": 44882,
+   "zona_reconstruida_IA_px": 18593,
+   "zona_reconstruida_IA_pct": 41.4,
    "que_se_reconstruyo": "tapa redonda del tobillo bajo el pie",
    "capas": [
     "relleno",
@@ -755,7 +755,7 @@
    "nombre": "pie_I",
    "padre": "pierna_I",
    "pivote": [
-    1212,
+    1210,
     1628
    ],
    "bbox": [
@@ -876,15 +876,15 @@
    ],
    "bbox": [
     663,
-    830,
+    790,
     1429,
     1495
    ],
    "archivo_svg": "partes/Pipo/Pipo_torso.svg",
    "archivo_png": "partes/Pipo/Pipo_torso.png",
-   "area_px": 434757,
-   "zona_reconstruida_IA_px": 297594,
-   "zona_reconstruida_IA_pct": 68.5,
+   "area_px": 450858,
+   "zona_reconstruida_IA_px": 313695,
+   "zona_reconstruida_IA_pct": 69.6,
    "que_se_reconstruyo": "pecho completo bajo el chaleco y cuello bajo la cabeza",
    "capas": [
     "relleno",
@@ -906,16 +906,16 @@
    ],
    "bbox": [
     662,
-    820,
+    865,
     1429,
     1309
    ],
    "archivo_svg": "partes/Pipo/Pipo_chaleco.svg",
    "archivo_png": "partes/Pipo/Pipo_chaleco.png",
-   "area_px": 315858,
-   "zona_reconstruida_IA_px": 57696,
-   "zona_reconstruida_IA_pct": 18.3,
-   "que_se_reconstruyo": "chaleco bajo los botones y bajo la barbilla",
+   "area_px": 274181,
+   "zona_reconstruida_IA_px": 16019,
+   "zona_reconstruida_IA_pct": 5.8,
+   "que_se_reconstruyo": "chaleco bajo los botones y esquinas superiores redondeadas bajo la barbilla",
    "capas": [
     "relleno",
     "sombra_1",
@@ -998,9 +998,9 @@
    ],
    "archivo_svg": "partes/Pipo/Pipo_cabeza.svg",
    "archivo_png": "partes/Pipo/Pipo_cabeza.png",
-   "area_px": 536360,
-   "zona_reconstruida_IA_px": 121709,
-   "zona_reconstruida_IA_pct": 22.7,
+   "area_px": 536364,
+   "zona_reconstruida_IA_px": 99582,
+   "zona_reconstruida_IA_pct": 18.6,
    "que_se_reconstruyo": "piel bajo ojos, párpados, boca y mentón",
    "capas": [
     "relleno",
@@ -1029,8 +1029,8 @@
    "archivo_svg": "partes/Pipo/Pipo_ojo_D.svg",
    "archivo_png": "partes/Pipo/Pipo_ojo_D.png",
    "area_px": 24511,
-   "zona_reconstruida_IA_px": 13391,
-   "zona_reconstruida_IA_pct": 54.6,
+   "zona_reconstruida_IA_px": 15322,
+   "zona_reconstruida_IA_pct": 62.5,
    "que_se_reconstruyo": "esclerótica completa bajo el párpado y detrás de la pupila",
    "capas": [
     "relleno",
@@ -1049,22 +1049,23 @@
     560
    ],
    "bbox": [
-    666,
-    496,
-    793,
-    629
+    660,
+    490,
+    799,
+    635
    ],
    "archivo_svg": "partes/Pipo/Pipo_pupila_D.svg",
    "archivo_png": "partes/Pipo/Pipo_pupila_D.png",
-   "area_px": 13421,
-   "zona_reconstruida_IA_px": 29,
-   "zona_reconstruida_IA_pct": 0.2,
+   "area_px": 16050,
+   "zona_reconstruida_IA_px": 17,
+   "zona_reconstruida_IA_pct": 0.1,
    "que_se_reconstruyo": null,
    "capas": [
     "relleno",
     "luz_1",
     "luz_2",
-    "textura_raster"
+    "textura_raster",
+    "lineas"
    ]
   },
   {
@@ -1083,8 +1084,8 @@
    "archivo_svg": "partes/Pipo/Pipo_ojo_I.svg",
    "archivo_png": "partes/Pipo/Pipo_ojo_I.png",
    "area_px": 23911,
-   "zona_reconstruida_IA_px": 13451,
-   "zona_reconstruida_IA_pct": 56.3,
+   "zona_reconstruida_IA_px": 15151,
+   "zona_reconstruida_IA_pct": 63.4,
    "que_se_reconstruyo": "esclerótica completa bajo el párpado y detrás de la pupila",
    "capas": [
     "relleno",
@@ -1103,22 +1104,23 @@
     565
    ],
    "bbox": [
-    1311,
-    500,
-    1444,
-    627
+    1305,
+    494,
+    1451,
+    634
    ],
    "archivo_svg": "partes/Pipo/Pipo_pupila_I.svg",
    "archivo_png": "partes/Pipo/Pipo_pupila_I.png",
-   "area_px": 13505,
-   "zona_reconstruida_IA_px": 80,
-   "zona_reconstruida_IA_pct": 0.6,
+   "area_px": 16208,
+   "zona_reconstruida_IA_px": 72,
+   "zona_reconstruida_IA_pct": 0.4,
    "que_se_reconstruyo": null,
    "capas": [
     "relleno",
     "luz_1",
     "luz_2",
-    "textura_raster"
+    "textura_raster",
+    "lineas"
    ]
   },
   {
@@ -1129,15 +1131,15 @@
     490
    ],
    "bbox": [
-    598,
-    382,
+    602,
+    420,
     867,
     557
    ],
    "archivo_svg": "partes/Pipo/Pipo_parpado_superior_D.svg",
    "archivo_png": "partes/Pipo/Pipo_parpado_superior_D.png",
-   "area_px": 29217,
-   "zona_reconstruida_IA_px": 5,
+   "area_px": 17872,
+   "zona_reconstruida_IA_px": 2,
    "zona_reconstruida_IA_pct": 0.0,
    "que_se_reconstruyo": null,
    "capas": [
@@ -1145,7 +1147,6 @@
     "sombra_1",
     "sombra_2",
     "luz_1",
-    "luz_2",
     "textura_raster",
     "lineas"
    ]
@@ -1158,14 +1159,14 @@
     490
    ],
    "bbox": [
-    1238,
-    385,
+    1240,
+    422,
     1509,
     569
    ],
    "archivo_svg": "partes/Pipo/Pipo_parpado_superior_I.svg",
    "archivo_png": "partes/Pipo/Pipo_parpado_superior_I.png",
-   "area_px": 29856,
+   "area_px": 18488,
    "zona_reconstruida_IA_px": 1,
    "zona_reconstruida_IA_pct": 0.0,
    "que_se_reconstruyo": null,
@@ -1174,7 +1175,6 @@
     "sombra_1",
     "sombra_2",
     "luz_1",
-    "luz_2",
     "textura_raster",
     "lineas"
    ]
@@ -1276,22 +1276,22 @@
   {
    "articulacion": "brazo_superior_D → antebrazo_D",
    "pivote": [
-    588,
-    1170
+    595,
+    1172
    ],
    "radio": 65.1,
-   "solape_px": 14819,
+   "solape_px": 15371,
    "giro_probado": "±30°",
    "hueco_max_pct": 0.0
   },
   {
    "articulacion": "antebrazo_D → mano_D",
    "pivote": [
-    552,
-    1368
+    549,
+    1367
    ],
    "radio": 60.1,
-   "solape_px": 12837,
+   "solape_px": 15350,
    "giro_probado": "±30°",
    "hueco_max_pct": 0.0
   },
@@ -1342,22 +1342,22 @@
   {
    "articulacion": "brazo_superior_I → antebrazo_I",
    "pivote": [
-    1508,
-    1170
+    1495,
+    1175
    ],
    "radio": 59.1,
-   "solape_px": 12140,
+   "solape_px": 14232,
    "giro_probado": "±30°",
    "hueco_max_pct": 0.0
   },
   {
    "articulacion": "antebrazo_I → mano_I",
    "pivote": [
-    1545,
-    1368
+    1540,
+    1369
    ],
    "radio": 65.4,
-   "solape_px": 14766,
+   "solape_px": 16421,
    "giro_probado": "±30°",
    "hueco_max_pct": 0.0
   },
@@ -1408,22 +1408,22 @@
   {
    "articulacion": "muslo_D → pierna_D",
    "pivote": [
-    890,
+    896,
     1552
    ],
    "radio": 91.4,
-   "solape_px": 28618,
+   "solape_px": 28954,
    "giro_probado": "±30°",
    "hueco_max_pct": 0.0
   },
   {
    "articulacion": "pierna_D → pie_D",
    "pivote": [
-    890,
+    892,
     1628
    ],
    "radio": 81.6,
-   "solape_px": 23390,
+   "solape_px": 27501,
    "giro_probado": "±30°",
    "hueco_max_pct": 0.0
   },
@@ -1463,22 +1463,22 @@
   {
    "articulacion": "muslo_I → pierna_I",
    "pivote": [
-    1212,
+    1205,
     1552
    ],
    "radio": 90.3,
-   "solape_px": 28024,
+   "solape_px": 28519,
    "giro_probado": "±30°",
    "hueco_max_pct": 0.0
   },
   {
    "articulacion": "pierna_I → pie_I",
    "pivote": [
-    1212,
+    1210,
     1628
    ],
    "radio": 80.9,
-   "solape_px": 23036,
+   "solape_px": 26954,
    "giro_probado": "±30°",
    "hueco_max_pct": 0.0
   },

@@ -1,22 +1,22 @@
 {
  "personaje": "Pipo",
  "vector": {
-  "error_medio": 4.17,
-  "psnr_db": 27.32,
-  "ssim": 0.9273,
-  "iou_silueta": 0.9946,
+  "error_medio": 3.94,
+  "psnr_db": 28.12,
+  "ssim": 0.9401,
+  "iou_silueta": 0.9942,
   "trazados": 24,
-  "nodos_bezier": 11886,
+  "nodos_bezier": 11911,
   "imagenes_raster": 5,
-  "tamano_kb": 996
+  "tamano_kb": 997
  },
  "capas": {
-  "error_medio": 4.18,
-  "psnr_db": 27.31,
-  "ssim": 0.9271,
-  "iou_silueta": 0.9948,
+  "error_medio": 3.96,
+  "psnr_db": 27.95,
+  "ssim": 0.9397,
+  "iou_silueta": 0.9947,
   "trazados": 299,
-  "nodos_bezier": 16408,
+  "nodos_bezier": 16469,
   "imagenes_raster": 39,
   "tamano_kb": 1216
  },

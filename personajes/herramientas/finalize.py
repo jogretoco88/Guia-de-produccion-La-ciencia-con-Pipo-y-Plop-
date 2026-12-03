@@ -14,9 +14,9 @@ RECON_TXT = {
     'antena': 'base del tallo prolongada bajo la cabeza',
     'oreja': 'base de la oreja prolongada bajo la cabeza',
     'ojo': 'esclerótica completa bajo el párpado y detrás de la pupila',
-    'pupila': 'resto del óvalo de la pupila oculto bajo el párpado',
+    'pupila': 'resto del óvalo de la pupila y de su anillo oculto bajo el párpado',
     'pajarita_lazo': 'lazo continuado bajo el nudo',
-    'chaleco': 'chaleco bajo los botones y bajo la barbilla',
+    'chaleco': 'chaleco bajo los botones y esquinas superiores redondeadas bajo la barbilla',
 }
 
 def recon_txt(char, nm):
@@ -73,6 +73,26 @@ def pose(c):
         if nm.startswith('antena') or nm.startswith('oreja'):
             L[nm] = (-18 if nm.endswith('D') else 18,)
     if 'pajarita_nudo' in c.parts: L['pajarita_nudo'] = (6,)
+    return chain_mats(c, L)
+
+def pose2(c):
+    """Segunda prueba: brazos hacia dentro, cabeza al otro lado, mirada arriba."""
+    L = {}
+    for s, sg in (('D', 1), ('I', -1)):
+        L[f'brazo_superior_{s}'] = (-sg * 18,)
+        L[f'antebrazo_{s}'] = (sg * 20,)
+        L[f'mano_{s}'] = (-sg * 10,)
+        L[f'pulgar_{s}'] = (sg * 15,)
+        for i, a in zip((1, 2, 3), (-10, -5, 6)):
+            L[f'dedo_{i}_{s}'] = (sg * a,)
+    L['muslo_I'] = (-12,); L['pierna_I'] = (10,); L['pie_I'] = (8,)
+    L['cabeza'] = (8,)
+    for p in ('pupila_D', 'pupila_I'):
+        L[p] = (0, -14, -7)
+    for nm in c.z:
+        if nm.startswith('antena') or nm.startswith('oreja'):
+            L[nm] = (14 if nm.endswith('D') else -14,)
+    if 'pajarita_nudo' in c.parts: L['pajarita_nudo'] = (-6,)
     return chain_mats(c, L)
 
 def exploded(c):
@@ -142,7 +162,8 @@ def svg_stats(path):
 def joint_test(c):
     s = c.seg; res = []
     for j in s['spec']['joints']:
-        a, b, p, r = j['a'], j['b'], j['p'], j['r']
+        a, b, r = j['a'], j['b'], j['r']
+        p = s['parts'][b]['pivot']   # se gira sobre el pivote real de la pieza
         x0, y0 = int(p[0] - 3 * r - 20), int(p[1] - 3 * r - 20); x1, y1 = int(p[0] + 3 * r + 20), int(p[1] + 3 * r + 20)
         x0, y0 = max(0, x0), max(0, y0)
         Fa = s['F'][a][y0:y1, x0:x1].astype(np.uint8); Fb = s['F'][b][y0:y1, x0:x1].astype(np.uint8)
@@ -178,6 +199,8 @@ def main(which):
     render(os.path.join(TMP, 'exp.svg'), os.path.join(TMP, 'exp.png'))
     c.layers_svg(f'{O}/vistas/{N}_prueba_pose.svg', transforms=pose(c))
     render(f'{O}/vistas/{N}_prueba_pose.svg', os.path.join(TMP, 'pose.png'))
+    c.layers_svg(f'{O}/vistas/{N}_prueba_pose_2.svg', transforms=pose2(c))
+    render(f'{O}/vistas/{N}_prueba_pose_2.svg', os.path.join(TMP, 'pose2.png'))
     c.layers_svg(os.path.join(TMP, 'guides.svg'), show_guides=True)
     render(os.path.join(TMP, 'guides.svg'), os.path.join(TMP, 'guides.png'))
     # metricas
@@ -202,6 +225,7 @@ def main(which):
     # vista con guias + vista explosionada + pose
     for src_png, dst, lab in [(os.path.join(TMP, 'exp.png'), f'{O}/vistas/{N}_explosionado.png', None),
                               (os.path.join(TMP, 'pose.png'), f'{O}/vistas/{N}_prueba_pose.png', None),
+                              (os.path.join(TMP, 'pose2.png'), f'{O}/vistas/{N}_prueba_pose_2.png', None),
                               (os.path.join(TMP, 'guides.png'), f'{O}/vistas/{N}_guias_IA_pivotes.png', None)]:
         im = Image.open(src_png).convert('RGBA'); bg = Image.new('RGBA', im.size, (255, 255, 255, 255)); bg.alpha_composite(im)
         bg = bg.convert('RGB'); bbx = Image.eval(bg.convert('L'), lambda v: 255 - v).getbbox()

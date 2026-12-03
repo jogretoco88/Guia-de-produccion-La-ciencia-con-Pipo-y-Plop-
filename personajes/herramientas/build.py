@@ -33,12 +33,13 @@ class Char:
         self.parts = s['parts']; self.z = s['spec']['zorder']
         Lm = lum(self.img)
         # trazo de linea: incluye antialias alrededor del nucleo
-        self.Lshape = ((dil(s['L'], 2) & (Lm < 108) & s['S']) | s['L']) & ~s['pupils']
+        self.Lshape = ((dil(s['L'], 1) & (Lm < 100) & s['S']) | s['L']) & ~s['pupils']
         self.linecol = np.median(self.img[s['L'] & (Lm < 70)], 0)
         self.lw = max(5, s['lw'] + 1)
         self.cache = {}
         self.Sin = ero(s['S'], 3)
         self.Lhalo = (dil(s['L'], 4) & (Lm < 125)) | dil(s['L'], 2)
+        self.outer = dil(~s['S'], 2 * s['lw'])
         self.mat_params()
 
     def mat_params(self):
@@ -104,10 +105,16 @@ class Char:
             bb, T, Ts, known = self.cache[nm]
             x0, y0, x1, y1 = bb
             Fc = F[y0:y1, x0:x1] & self.Sin[y0:y1, x0:x1]
+            if p.get('eye'): Fc = ero(Fc, 3)            # el relleno del ojo no asoma fuera de su contorno
+            if mat == 'pupila': Fc = ero(Fc, 2)
             layers = self.tone_layers(mat, Ts, Fc, (x0, y0))
             tex = self.texture(T, known, s['L'][y0:y1, x0:x1], (x0, y0))
         lines = ''
-        if mat != 'pupila':
+        if mat == 'pupila':   # anillo del iris + continuacion oculta bajo el parpado
+            ring = s.get('rings', {}).get(nm)
+            if ring is not None and ring.any():
+                lines = trace(smooth_mask(ring, 1.0), turd=40, alpha=1.0, opt=0.3)
+        else:
             lm = self.Lshape & K
             if nm in s.get('hide', {}):
                 hd = s['hide'][nm]; H5 = dil(hd, 6)
@@ -116,11 +123,18 @@ class Char:
                 if n:
                     tot = ndi.sum(lm, lab, range(1, n + 1)); ins = ndi.sum(H5, lab, range(1, n + 1))
                     lm = np.isin(lab, [i + 1 for i in range(n) if ins[i] / tot[i] < 0.5])
+                lm |= self.Lshape & K & ~hd & self.outer   # el contorno exterior de la silueta nunca se pierde
             if mat == 'lineas': lm = self.Lshape & dil(K, 2)
             synth = (F & ~ero(F, self.lw)) & rec
+            if nm in s.get('strokes', {}):   # costura: contorno continuo aunque la pieza vecina se aparte
+                synth |= s['strokes'][nm] & dil(F, 1)
             lm = smooth_mask(lm, 1.0) | synth
             if p.get('eye'):
                 lm = (self.Lshape & dil(K, 3) & s['vis'][nm]) | (lm & K)
+                for q, r in s.get('rings', {}).items():   # el anillo del iris va con la pupila
+                    if self.parts[q].get('pupil_of') == nm:
+                        ro = r & ~s['vis'][nm]
+                        lm &= ~(dil(ro, 3) & ~dil(s['L'] & s['vis'][nm], 2))
             lines = trace(lm, turd=40, alpha=1.0, opt=0.3)
         rpath = trace(smooth_mask(rec, 1.5), turd=40) if rec.sum() > 150 else ''
         clip = trace(smooth_mask(s['clips'][nm], 1.0), turd=20) if nm in s.get('clips', {}) else ''

@@ -1,24 +1,24 @@
 {
  "personaje": "Plop",
  "vector": {
-  "error_medio": 3.98,
-  "psnr_db": 27.92,
-  "ssim": 0.9392,
-  "iou_silueta": 0.9937,
+  "error_medio": 3.91,
+  "psnr_db": 27.88,
+  "ssim": 0.9428,
+  "iou_silueta": 0.9929,
   "trazados": 20,
-  "nodos_bezier": 13508,
+  "nodos_bezier": 13646,
   "imagenes_raster": 4,
-  "tamano_kb": 1201
+  "tamano_kb": 1198
  },
  "capas": {
-  "error_medio": 4.18,
-  "psnr_db": 27.19,
-  "ssim": 0.9325,
-  "iou_silueta": 0.9941,
-  "trazados": 294,
-  "nodos_bezier": 18426,
+  "error_medio": 4.14,
+  "psnr_db": 27.08,
+  "ssim": 0.9345,
+  "iou_silueta": 0.9936,
+  "trazados": 297,
+  "nodos_bezier": 18379,
   "imagenes_raster": 39,
-  "tamano_kb": 1441
+  "tamano_kb": 1442
  },
  "piezas": 43,
  "dedos_mano": [

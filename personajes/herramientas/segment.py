@@ -91,6 +91,11 @@ def segment(spec):
     for nm in seeded:
         if parts[nm].get('eye'):
             r2 = ndi.binary_fill_holes(largest(ero(R[nm] & ~skin_like, 1)))
+            sk_ = skin_like & R[nm]; lab_s, n_s = ndi.label(sk_)
+            if n_s:   # franjas de piel (parpado) encerradas por trazos: siguen siendo piel
+                ss_ = ndi.sum(sk_, lab_s, range(1, n_s + 1))
+                r2 &= ~dil(np.isin(lab_s, [i + 1 for i, v in enumerate(ss_) if v >= 40]), 1)
+                r2 = ndi.binary_fill_holes(largest(r2))
             r2 = dil(r2, 1) & R[nm]
             R['cabeza'] |= R[nm] & ~r2; R[nm] = r2
     # ---------------- particion limpia: interiores + reparto de lineas por cercania
@@ -101,7 +106,8 @@ def segment(spec):
         lab, n = ndi.label(c)
         if n:
             s_ = ndi.sum(c, lab, range(1, n + 1)); big = s_.max()
-            keep = [i + 1 for i, v in enumerate(s_) if v >= max(250, 0.12 * big)] if nm != 'torso' else [i + 1 for i, v in enumerate(s_) if v >= 1500]
+            thr = {'torso': 1500, 'cabeza': 800}.get(nm)   # cabeza: conserva islas de piel (franja del parpado)
+            keep = [i + 1 for i, v in enumerate(s_) if v >= (thr if thr else max(250, 0.12 * big))]
             c = np.isin(lab, keep)
         core[nm] = c
     C = np.zeros(sh, np.int32)
@@ -111,6 +117,27 @@ def segment(spec):
     for i, nm in enumerate(seeded):
         R[nm] = O == i + 1
     vis = {nm: R[nm] | (dil(core[nm], lw + 2) & Ld & S) for nm in seeded}
+    # ---------------- costuras declaradas: frontera exacta a lo largo de un trazo (p. ej. pliegue de la axila)
+    strokes = {}
+    share = (lw + 2) // 2
+    for sm in spec.get('seams', []):
+        pl = np.array(sm['line'], np.int32); a, b = sm['a'], sm['b']
+        one = np.zeros(sh, np.uint8); cv2.polylines(one, [pl], False, 1, 1)
+        dpl = ndi.distance_transform_edt(one == 0)
+        off = np.array([3 * lw + 12, 0]) * sm['side_a']
+        sidea = poly(sh, np.concatenate([pl, (pl + off)[::-1]]))
+        sideb = poly(sh, np.concatenate([pl, (pl - off)[::-1]]))
+        band = (dpl <= 3 * lw + 6) & (sidea | sideb | (dpl <= share))   # solo a lo largo del trazo, no mas alla de sus extremos
+        oneb = np.zeros(sh, np.uint8); cv2.polylines(oneb, [pl[sm.get('b_from', 0):]], False, 1, 1)
+        dplb = ndi.distance_transform_edt(oneb == 0)   # la pieza b solo comparte el trazo en su tramo
+        for M in (vis, R):
+            tot = (M[a] | M[b]) & band & S
+            nb = (~sidea & (dplb <= dpl + 1)) | (dplb <= share)    # junto al tramo superior (cuello) todo es del torso
+            M[a] = (M[a] & ~band) | (tot & (sidea | (dpl <= share) | ~nb))
+            M[b] = (M[b] & ~band) | (tot & nb)
+        for nm_, pts in ((a, sm['line']), (b, sm['line'][sm.get('b_from', 0):])):
+            st = np.zeros(sh, np.uint8); cv2.polylines(st, [np.array(pts, np.int32)], False, 1, lw + 3, lineType=cv2.LINE_AA)
+            strokes[nm_] = strokes.get(nm_, np.zeros(sh, bool)) | ((st > 0) & S)
     # ---------------- pupilas (elipse robusta) y ojos
     eyefit, pupfit = {}, {}
     pupils = np.zeros(sh, bool)
@@ -119,7 +146,10 @@ def segment(spec):
         if p.get('pupil_of'):
             e = p['pupil_of']
             blob = ndi.binary_fill_holes(largest(solid & dil(R[e], 2)))
-            E = ell_mask(sh, fit_lower(blob, 0.3))
+            cs_, _ = cv2.findContours(blob.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+            cpts = max(cs_, key=cv2.contourArea).reshape(-1, 2)
+            # union de dos ajustes: parte inferior (pupila tapada por el parpado) y contorno completo (pupila entera)
+            E = ell_mask(sh, fit_lower(blob, 0.3)) | ell_mask(sh, fit_robust(cpts))
             inner = ero(E | blob, 7)
             labl, nl = ndi.label(L & dil(E | blob, 3))
             if nl:  # motas grises dentro de la pupila: no son lineas
@@ -143,6 +173,7 @@ def segment(spec):
     labf, nf = ndi.label(L & vis[head])
     fsz = ndi.sum(L & vis[head], labf, range(1, nf + 1)) if nf else []
     taken = np.zeros(sh, bool)
+    near_skin = dil(vis[head] & ~Ld, lw + 3)
     for nm in names:
         p = parts[nm]
         if 'zone' not in p: continue
@@ -152,32 +183,52 @@ def segment(spec):
         taken |= comps
         if p.get('lid_of'):
             e = p['lid_of']
-            m = (Z & (vis[head] | (vis[e] & Ld))) | dil(comps, 2)
-            m = m & ~(R[e] & ~Ld) & ~dil(pupils, 1)
-            m = smooth_mask(m, 1.0) & S & ~(R[e] & ~Ld) & ~dil(pupils, 1)
+            m = (Z & (vis[head] | (vis[e] & L & near_skin))) | dil(comps, 2)
+            m = m & ~(R[e] & ~L) & ~dil(pupils, 1)
+            m = smooth_mask(m, 1.0) & S & ~(R[e] & ~L) & ~dil(pupils, 1)
         else:
             m = dil(comps, 3) & S & ~eyes_all
         vis[nm] = m; feats.append(nm)
     for nm in feats:
         vis[head] = vis[head] & ~vis[nm]
+    rings = {}
+    skin_nl = vis[head].copy()
+    for nm in feats: skin_nl |= vis[nm]
+    rimzone = dil(skin_nl & ~Ld, lw + 1)
+    for nm in names:
+        if parts[nm].get('pupil_of'):
+            e = parts[nm]['pupil_of']
+            pf = pupfit[nm]
+            t = 2   # grosor del anillo del iris: coronas alrededor de la pupila con mayoria de trazo oscuro
+            for k in range(2, 16):
+                cor = dil(pf, k) & ~dil(pf, k - 1) & dil(R[e], 2)
+                if cor.sum() == 0 or (cor & (L | solid)).sum() / cor.sum() < 0.5: break
+                t = k
+            ringf = dil(pf, t) & ~ero(pf, 1)     # anillo completo (tambien la parte oculta bajo el parpado)
+            rings[nm] = ringf
+            rv = ringf & dil(R[e], 2)
+            vis[nm] = vis[nm] | rv
+            vis[e] = vis[e] & ~((rv | (L & dil(pf, t + 3) & dil(R[e], 2))) & ~rimzone)   # restos del anillo original
     hide = {}
     zz = spec['zorder']
     for nm in ('cabeza', 'torso', 'chaleco'):
         if nm not in vis: continue
         m = np.zeros(sh, bool)
         for q in zz[zz.index(nm) + 1:]:
-            if parts[q].get('grp') is None: m |= vis[q]
+            if parts[q].get('grp') is None and not (nm == 'chaleco' and q == 'cabeza'):   # el chaleco conserva su borde junto a la barbilla
+                m |= vis[q]
         hide[nm] = m
     K = {nm: vis[nm].copy() for nm in names}
     F = {nm: vis[nm].copy() for nm in names}
     for nm in names:
         if parts[nm].get('pupil_of'):
-            K[parts[nm]['pupil_of']] &= ~dil(vis[nm], 1)
+            K[parts[nm]['pupil_of']] &= ~dil(vis[nm] & ~rings.get(nm, np.zeros(sh, bool)), 1)
     # ---------------- orden z y zonas ocultas
     z = spec['zorder']
-    above = {}; acc = np.zeros(sh, bool)
+    above = {}; above_eff = {}; acc = np.zeros(sh, bool); acc_e = np.zeros(sh, bool)
     for nm in reversed(z):
         above[nm] = acc.copy(); acc |= vis[nm]
+        above_eff[nm] = acc_e.copy(); acc_e |= vis[nm] if parts[nm]['mat'] != 'lineas' else (vis[nm] & L)
     extra = {nm: [] for nm in names}
     # ---------------- articulaciones: la pieza superior solapa el interior de la inferior (pixeles originales);
     #                  la inferior recibe una tapa redonda reconstruida bajo la superior
@@ -187,6 +238,23 @@ def segment(spec):
         eb = disk(sh, p[0], p[1], r * 0.9) & R[a] & ~dil(L, 3)
         K[b] |= eb; F[b] |= eb; ov[b] |= eb
         extra[a].append(disk(sh, p[0], p[1], r * 1.2))
+        if 'axis' in j and parts[b].get('n', b).find('dedo') < 0:
+            # extremo redondeado: media luna centrada en el ancho del miembro sobre el corte; el pivote de la pieza
+            # inferior pasa a ese centro, asi su borde sigue tangente a la media luna al doblar (codo/rodilla sin ranuras)
+            ax = np.array(j['axis'], float); ax /= np.linalg.norm(ax); pr = np.array([-ax[1], ax[0]])
+            hl_ = j.get('hl', r * 1.45); ends = []; M_ = dil(vis[a] | vis[b], 2)
+            for sg_ in (1, -1):
+                k = 0
+                while k < hl_:
+                    q = np.round(np.array(p, float) + sg_ * (k + 1) * pr).astype(int)
+                    if not (0 <= q[1] < sh[0] and 0 <= q[0] < sh[1]) or not M_[q[1], q[0]]: break
+                    k += 1
+                ends.append(np.array(p, float) + sg_ * k * pr)
+            cc = (ends[0] + ends[1]) / 2; w = np.linalg.norm(ends[0] - ends[1]) / 2
+            yy, xx = np.mgrid[0:sh[0], 0:sh[1]]
+            tt = (xx - cc[0]) * ax[0] + (yy - cc[1]) * ax[1]
+            extra[a].append(disk(sh, cc[0], cc[1], w + 1) & (tt >= -2) & dil(vis[b], 2))
+            parts[b]['pivot'] = (int(round(cc[0])), int(round(cc[1])))
     # ---------------- reconstrucciones declaradas
     def shape(s, owner):
         t = s[0]
@@ -229,8 +297,9 @@ def segment(spec):
             continue
         m = np.zeros(sh, bool)
         for e in extra[nm]: m |= e
-        m = m & above[nm] & ~K[nm]
-        m = smooth_mask(m, 2.0) & above[nm] & ~K[nm]
+        ab = above_eff[nm] if parts[nm].get('eye') else above[nm]
+        m = m & ab & ~K[nm]
+        m = smooth_mask(m, 2.0) & ab & ~K[nm]
         F[nm] |= m
         hl = ndi.binary_fill_holes(F[nm]) & ~F[nm]   # huecos minusculos -> se rellenan (evita trazos sueltos)
         lab_, n_ = ndi.label(hl)
@@ -243,10 +312,11 @@ def segment(spec):
         p = parts[nm]
         if p.get('pupil_of'):
             e = p['pupil_of']
-            recon[nm] = pupfit[nm] & ~K[nm]; F[nm] |= pupfit[nm]
+            recon[nm] = pupfit[nm] & ~K[nm]; F[nm] |= pupfit[nm] | rings[nm]
+            F[nm] = ndi.binary_fill_holes(F[nm])
             clips[nm] = dil(R[e], 2) | (F[e] & above[nm])   # mascara del ojo para mover la pupila
     return dict(img=img, S=S, L=L, pupils=pupils, hide=hide, dark=dark, solid=solid, lw=lw, R=R, vis=vis, K=K, F=F, recon=recon, ov=ov,
-                clips=clips, bars=bars, parts=parts, names=names, spec=spec)
+                clips=clips, bars=bars, parts=parts, names=names, spec=spec, rings=rings, above_eff=above_eff, strokes=strokes)
 
 def overlay(seg, out, scale=0.5, crop=None):
     img = seg['img']; H, W = img.shape[:2]
