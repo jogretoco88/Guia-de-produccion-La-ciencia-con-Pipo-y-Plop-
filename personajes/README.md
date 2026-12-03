@@ -19,6 +19,7 @@ Ilustraciones 2D (no 3D) de **Pipo** (azul) y **Plop** (verde), vectorizadas des
 | `vistas/*_prueba_pose.png` / `.svg` y `vistas/*_prueba_pose_2.png` / `.svg` | Dos poses de prueba (brazos hacia fuera y brazos pegados al cuerpo con codos doblados): hombros, codos, muñecas, dedos, cabeza, piernas, pupilas y antenas u orejas giradas, sin huecos en las juntas. |
 | `vistas/*_comparacion.png` | Original, `_vector.svg`, `_layers.svg` y mapa de diferencias (×3). |
 | `vistas/*_guias_IA_pivotes.png` | Montaje con las zonas reconstruidas y los pivotes visibles. |
+| `animacion/Pipo_y_Plop_animacion.mp4` / `.gif` | Animación corta en bucle hecha solo con las piezas y pivotes de `_layers.svg`: Pipo saluda y Plop le responde; cabeza, mirada, orejas, antenas y pajarita en movimiento. El MP4 dura 12 s (el bucle de 6 s dos veces, 24 fps); el GIF repite el bucle sin fin. |
 | `originales/` | Las dos imágenes de partida. |
 | `herramientas/` | El proceso completo en Python (reproducible: vuelve a generar exactamente los mismos archivos). |
 
@@ -156,6 +157,7 @@ pip install -r herramientas/requisitos.txt   # y: apt install potrace librsvg2-b
 mkdir trabajo && cd trabajo
 python3 ../herramientas/segment.py pipo && python3 ../herramientas/build.py pipo && python3 ../herramientas/finalize.py pipo
 python3 ../herramientas/segment.py plop && python3 ../herramientas/build.py plop && python3 ../herramientas/finalize.py plop
+python3 ../herramientas/anim.py out/animacion   # animación (opcional: fps segundos ancho)
 # resultado en trabajo/out/
 ```
 
